@@ -15,7 +15,12 @@
     "commands": [
       {
         "command": "helloWorld.helloWorld",
-        "title": "Hello World"
+        "title": "Hello World",
+        "category": "Hello",
+        "icon": {
+          "light": "$(account)",
+          "dark": "$(book)"
+        }
       }
     ]
   },

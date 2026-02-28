@@ -6,16 +6,23 @@ import * as vscode from 'vscode';
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
 	console.log('Congratulations, your extension "helloWorld" is now active!');
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
 	const disposable = vscode.commands.registerCommand('helloWorld.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
+		// Takes your name as input, and displays a message
+		vscode.window.showInputBox({
+			title: "Enter your name",
+			prompt: "Type your name here",
+			placeHolder: "Kuch bhi",
+			validateInput: (value) => {
+				return value.length == 0 ? {
+						message: "Name should not be empty",
+						severity: vscode.InputBoxValidationSeverity.Error
+					} : undefined
+				}
+			}).then((data) => {
+				vscode.window.showInformationMessage(`Hello ${data}`)
+			})
 		vscode.window.showInformationMessage('Hello VSCode!');
 	});
 
